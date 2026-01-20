@@ -1,0 +1,17 @@
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    
+modules:
+  trigger:
+    - key: comment-issue-app-hello-world
+      function: main
+      events:
+        - avi:jira:created:issue
+  function:
+    - key: main
+      handler: index.run
+app:
+  id: ari:cloud:ecosystem::app/b2f88b30-9345-4a0b-8884-7a8556dfb4ed
+  
